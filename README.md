@@ -20,7 +20,21 @@ table utilisateurs:
 - [Desktop entry point](src/compilation_project/Main.java)
 - [SQL generation](src/compilation_project/TableDefinition.java)
 
-Import the existing Eclipse Java project with a JDK and run compilation_project.Main. Generated parser sources are included; JavaCC is required to regenerate the parser. Build and dialect compatibility have not been independently tested.
+Import the existing Eclipse Java project with a JDK and run compilation_project.Main. Generated parser sources are included; JavaCC is required to regenerate the parser. Database dialect compatibility has not been independently tested.
+
+## Automated validation
+
+The GitHub Actions workflow [Java parser tests](https://github.com/aminegumi/Generateur-Requetes-SQL/actions/workflows/tests.yml) compiles the JavaCC-generated Java sources with JDK 17 and checks a valid table declaration and rejection of malformed input.
+
+To reproduce locally with JDK 17:
+
+```bash
+mkdir -p out
+javac -encoding UTF-8 -d out src/compilation_project/*.java tests/compilation_project/*.java
+java -cp out compilation_project.SQLGeneratorSmokeTest
+```
+
+The smoke checks do not establish database dialect compatibility or comprehensive parser coverage.
 
 ## Next steps
-Add a reproducible build, test valid and invalid inputs, verify emitted DDL against a database, and exclude compiled classes from future commits.
+Expand parser coverage, verify emitted DDL against a database, and remove already tracked build outputs after review.
