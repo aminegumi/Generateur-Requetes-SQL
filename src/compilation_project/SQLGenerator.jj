@@ -18,15 +18,15 @@ public class SQLGenerator {
     }
     
     public String getGeneratedSQL() {
-        StringBuilder sql = new StringBuilder();
-        for (TableDefinition table : tables) {
-            sql.append(table.toSQL()).append("\n\n");
-        }
-        return sql.toString();
+        return getGeneratedSQL(SchemaCompiler.Dialect.MYSQL);
     }
-    
+
+    public String getGeneratedSQL(SchemaCompiler.Dialect dialect) {
+        return SchemaCompiler.compile(tables, dialect);
+    }
+
     public List<TableDefinition> getTables() {
-        return tables;
+        return List.copyOf(tables);
     }
 }
 

@@ -68,8 +68,8 @@ public class Main {
             SQLGenerator parser = new SQLGenerator(new StringReader(inputArea.getText()));
             parser.Parse();
             outputArea.setText(parser.getGeneratedSQL());
-        } catch (ParseException e) {
-            outputArea.setText("Parsing error: " + e.getMessage());
+        } catch (ParseException | TokenMgrError | IllegalArgumentException e) {
+            outputArea.setText("Schema error: " + e.getMessage());
         }
     }
 

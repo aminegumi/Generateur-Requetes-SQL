@@ -1,33 +1,15 @@
 package compilation_project;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
-public class TableDefinition {
-    private String name;
-    private List<ColumnDefinition> columns;
+public final class TableDefinition {
+    private final String name;
+    private final List<ColumnDefinition> columns = new ArrayList<>();
 
-    public TableDefinition(String name) {
-        this.name = name;
-        this.columns = new ArrayList<>();
-    }
-
-    public void addColumn(ColumnDefinition column) {
-        columns.add(column);
-    }
-
-    public String toSQL() {
-        StringBuilder sql = new StringBuilder();
-        sql.append("CREATE TABLE ").append(name).append(" (\n");
-        
-        for (int i = 0; i < columns.size(); i++) {
-            sql.append("    ").append(columns.get(i).toSQL());
-            if (i < columns.size() - 1) {
-                sql.append(",");
-            }
-            sql.append("\n");
-        }
-        
-        sql.append(");");
-        return sql.toString();
-    }
+    public TableDefinition(String name) { this.name = name; }
+    public void addColumn(ColumnDefinition column) { columns.add(column); }
+    public String name() { return name; }
+    public List<ColumnDefinition> columns() { return List.copyOf(columns); }
+    public String toSQL() { return SchemaCompiler.compile(List.of(this), SchemaCompiler.Dialect.MYSQL); }
 }

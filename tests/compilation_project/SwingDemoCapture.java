@@ -45,7 +45,7 @@ public final class SwingDemoCapture {
             collect(window[0], JButton.class, buttons);
             JButton generate = buttons.stream().filter(b -> b.getText() != null && b.getText().contains("SQL")).findFirst().orElseThrow();
             generate.doClick();
-            if (!output.getText().contains("CREATE TABLE users")) throw new AssertionError("Expected SQL not displayed");
+            if (!output.getText().contains("CREATE TABLE `users`")) throw new AssertionError("Expected SQL not displayed");
         });
         robot.waitForIdle();
         Thread.sleep(250);
