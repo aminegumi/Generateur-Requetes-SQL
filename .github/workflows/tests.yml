@@ -52,3 +52,18 @@ jobs:
           fi
           test "$(mysql_ci -e 'SELECT COUNT(*) FROM users')" = 1
           echo "Generated DDL and tested constraints passed on MySQL"
+  swing-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: mkdir -p out && javac -encoding UTF-8 -d out src/compilation_project/*.java tests/compilation_project/*.java
+      - run: timeout 60s xvfb-run -a -s "-screen 0 1280x900x24" java -cp out compilation_project.SwingDemoCapture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sql-generator-demo
+          path: demo-screenshots/
+          retention-days: 30
