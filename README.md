@@ -20,7 +20,7 @@ table utilisateurs:
 - [Desktop entry point](src/compilation_project/Main.java)
 - [SQL generation](src/compilation_project/TableDefinition.java)
 
-Import the existing Eclipse Java project with a JDK and run compilation_project.Main. Generated parser sources are included; JavaCC is required to regenerate the parser. Database dialect compatibility has not been independently tested.
+Import the existing Eclipse Java project with a JDK and run compilation_project.Main. Generated parser sources are included; JavaCC is required to regenerate the parser. The original MySQL path was tested; the new dialect compiler has separate MySQL and PostgreSQL CI jobs.
 
 ## Automated validation
 
@@ -44,5 +44,20 @@ The smoke checks do not establish database dialect compatibility or comprehensiv
 
 The Swing UI test generates a synthetic table definition and verifies the displayed SQL. A genuine screenshot is available in the `sql-generator-demo` artifact of [the successful run](https://github.com/aminegumi/sql-schema-generator/actions/runs/48319412242) (30-day retention).
 
-## Next steps
-Expand parser coverage, expand database integration coverage, and remove already tracked build outputs after review.
+## Validated compiler and CLI
+
+The compiler separates JavaCC parsing, semantic analysis, dependency ordering and dialect-specific DDL emission. It rejects duplicate or malformed identifiers, unsupported defaults, invalid identity columns, missing or nonunique foreign-key targets, incompatible types and dependency cycles. Identifiers are normalized to lower case and quoted. References target the declared table's primary or unique `id`; composite keys and inter-table cycles are not supported. Self-references are allowed. Date defaults compile to CURRENT_DATE. The tool emits DDL only and does not execute it.
+
+```bash
+mkdir -p out
+javac -encoding UTF-8 -d out src/compilation_project/*.java tests/compilation_project/*.java
+java -cp out compilation_project.SchemaCompilerTest
+java -cp out compilation_project.SchemaCli mysql examples/catalog.dsl
+java -cp out compilation_project.SchemaCli postgresql examples/catalog.dsl
+```
+
+The example intentionally declares the dependent table first. The compiler orders it after its parent. Integration jobs execute generated DDL in disposable MySQL 8.4 and PostgreSQL 15 instances and check identity, uniqueness, NOT NULL, date defaults and foreign-key rejection. Check the latest CI run for observed results. This is a deterministic DSL-to-DDL compiler, not a free-form natural-language model.
+
+## Limits
+Only three types and the documented constraints are supported. Schema migration, live database discovery, arbitrary SQL and LLM integration are out of scope. The historical tracked bin grammar remains unchanged pending cleanup.
+
