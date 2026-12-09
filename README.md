@@ -56,7 +56,7 @@ java -cp out compilation_project.SchemaCli mysql examples/catalog.dsl
 java -cp out compilation_project.SchemaCli postgresql examples/catalog.dsl
 ```
 
-The example intentionally declares the dependent table first. The compiler orders it after its parent. Integration jobs execute generated DDL in disposable MySQL 8.4 and PostgreSQL 15 instances and check identity, uniqueness, NOT NULL, date defaults and foreign-key rejection. Check the latest CI run for observed results. This is a deterministic DSL-to-DDL compiler, not a free-form natural-language model.
+The example intentionally declares the dependent table first. The compiler orders it after its parent. Integration jobs execute generated DDL in disposable MySQL 8.4 and PostgreSQL 15 instances and check identity, uniqueness, NOT NULL, date defaults and foreign-key rejection. The [verified run](https://github.com/aminegumi/sql-schema-generator/actions/runs/48352040305) passed all four jobs: parser and 22 semantic/dialect checks, Swing demonstration, MySQL 8.4 and PostgreSQL 15 integration. PR #6 was merged after these checks passed. This is a deterministic DSL-to-DDL compiler, not a free-form natural-language model.
 
 ## Limits
 Only three types and the documented constraints are supported. Schema migration, live database discovery, arbitrary SQL and LLM integration are out of scope. The historical tracked bin grammar remains unchanged pending cleanup.
