@@ -40,5 +40,9 @@ The smoke checks do not establish database dialect compatibility or comprehensiv
 
 [The integration workflow](https://github.com/aminegumi/Generateur-Requetes-SQL/actions/runs/48316330364) executes actual parser-generated DDL on an isolated MySQL 8.4 service. It verifies successful table creation, insertion, auto-increment and rejection of duplicate unique values and NULL required values. Both compilation and integration jobs passed. Foreign-key enforcement, other dialects and broader grammar coverage are not yet established.
 
+## Desktop demonstration
+
+The Swing UI test generates a synthetic table definition and verifies the displayed SQL. A genuine screenshot is available in the `sql-generator-demo` artifact of [the successful run](https://github.com/aminegumi/Generateur-Requetes-SQL/actions/runs/48319412242) (30-day retention).
+
 ## Next steps
 Expand parser coverage, expand database integration coverage, and remove already tracked build outputs after review.
