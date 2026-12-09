@@ -36,5 +36,9 @@ java -cp out compilation_project.SQLGeneratorSmokeTest
 
 The smoke checks do not establish database dialect compatibility or comprehensive parser coverage.
 
+## MySQL integration
+
+[The integration workflow](https://github.com/aminegumi/Generateur-Requetes-SQL/actions/runs/48316330364) executes actual parser-generated DDL on an isolated MySQL 8.4 service. It verifies successful table creation, insertion, auto-increment and rejection of duplicate unique values and NULL required values. Both compilation and integration jobs passed. Foreign-key enforcement, other dialects and broader grammar coverage are not yet established.
+
 ## Next steps
-Expand parser coverage, verify emitted DDL against a database, and remove already tracked build outputs after review.
+Expand parser coverage, expand database integration coverage, and remove already tracked build outputs after review.
